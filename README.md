@@ -1,73 +1,78 @@
 # React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## To Rotate something in 3d 
+- set these tailwindcss at top level div or at the code where you want to run to make it 3d
+```json
+  [perspective::1000px] transform-3d 
+```
+ - now the element u want to rotate 3d add this css  
+ ```json
+  style={{translateZ:100 }}
+```
+- common motion moves/apis to use in this button 3d rotation
 
-Currently, two official plugins are available:
+   * intial
+   * animate
+   * transition
+   * whileHover
+   * whileTap
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- A Bottom button light component
+```json
+<div className="absolute inset-x-0 -bottom-1 bg-linear-to-r from-transparent via-blue-700 to-transparent h-2 blur-xs  w-3/4 mx-auto"></div>
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+<div className="opacity-0 group-hover:opacity-100 absolute inset-x-0 -bottom-2 bg-linear-to-r from-transparent via-blue-700 to-transparent h-4 blur-md  w-3/4 mx-auto transition-all duration-400 "></div>
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Card
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- 4 main thing in this one
+```json
+  initial={{opacity: 0,
+            scale: 0.75,       
+            filter: "blur(4px)",
+          }}
+
+  exit={{ opacity: 0,
+          filter: "blur(10px)",
+          scale: 0.75,
+          }}
+          
+
+  animate={{
+            opacity: 1,
+            scale: 1,
+            filter: "blur(0)",
+          }}
+
+  transition={{
+            delay: 0.4,
+            duration: 1,
+          }}
+
+
+  ****
+  exit will work only if it wraps within    <AnimatePresence></AnimatePresence> Directly no div in between even fragment 
+  ****
 ```
+
+
+## Varients
+- We write re-usebale animaition code to use it where it needed
+- or we can say it's a re-useable peice of code
+```json
+  const parentsVarient={
+              open:{
+                transition:{staggerChildren:0.7,delayChildren:0.2},
+              }
+    close:{
+      transition:{staggerChildren:0.6,staggerDirection:-1}
+    }
+  }
+  ```
+  - use in div element where varients={parentVarient} 
+  - and if top level div have 
+  intial={false} and animate={open ? 'open' :'close'} exit="close" no need to set this up in every div level 
+  -
+
