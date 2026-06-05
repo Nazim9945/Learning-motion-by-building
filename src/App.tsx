@@ -1,32 +1,23 @@
-import { motion } from "motion/react";
 
+import ButtonAnimate from "./components/ButtonAnimate";
+import { useState } from "react";
+import Card from "./components/Card";
 function App(){
 
 
-
-
+const[open,setOpen]=useState(true)
+const handler=()=>{
+  setOpen(false)
+}
   return (
-    <div className="[perspective::1000px] transform-3d min-h-screen flex items-center justify-center bg-neutral-100"
-    >
-      <div className="w-100 relative">
-        <motion.button
-         className="group relative uppercase w-full py-12 px-10 text-white bg-black  rounded-md text-2xl"
-             whileHover={{
-              rotateY:40,
-              rotateX:30
-              
-             }}
-             style={{
-              translateZ:100
-             }}
-             whileTap={{
-              scale:0.85
-             }}
-             >
-          SUbscribe
-          <div className="absolute inset-x-0 -bottom-1 bg-linear-to-r from-transparent via-blue-700 to-transparent h-2 blur-xs  w-3/4 mx-auto"></div>
-          <div className="opacity-0 group-hover:opacity-100 absolute inset-x-0 -bottom-2 bg-linear-to-r from-transparent via-blue-700 to-transparent h-4 blur-md  w-3/4 mx-auto transition-all duration-400 "></div>
-        </motion.button>
+    <div className="[perspective::1000px] transform-3d  bg-neutral-100">
+      <div className="min-h-screen flex items-center justify-center">
+        <ButtonAnimate />
+      </div>
+      
+      <div
+      className="bg-gray-200 min-h-screen flex items-center justify-center shadow-[-1px_11px_34px_-6px_rgba(236,72,153,0.15)]">
+       <Card open={open} handler={handler}/>
       </div>
     </div>
   );
