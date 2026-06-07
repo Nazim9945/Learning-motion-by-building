@@ -25,7 +25,7 @@ const Card = ({open,handler}:{open:boolean,handler:()=>void}) => {
             delay: 0.4,
             duration: 1,
           }}
-          className="w-80 rounded-md h-120 bg-white p-8"
+          className="w-80 rounded-md h-120 bg-white p-8 shadow-[-1px_11px_34px_-6px_rgba(236,72,153)]"
         >
           <div>
             <div className="text-black font-bold text-[13px] mb-2">

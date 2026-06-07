@@ -74,5 +74,7 @@
   - use in div element where varients={parentVarient} 
   - and if top level div have 
   intial={false} and animate={open ? 'open' :'close'} exit="close" no need to set this up in every div level 
-  -
+
+# Hooks
+ - 
 
