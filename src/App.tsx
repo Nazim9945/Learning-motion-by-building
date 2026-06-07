@@ -2,8 +2,7 @@
 import ButtonAnimate from "./components/ButtonAnimate";
 import { useRef, useState } from "react";
 import Card from "./components/Card";
-import cat from '../public/cat.jpg'
-import { motion, useMotionTemplate, useMotionValueEvent, useScroll, useTransform } from "motion/react";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import GallaryCard from "./components/GallaryCard";
 const Datas = [
   {
@@ -40,10 +39,10 @@ const Datas = [
 function App(){
 
 
-// const[open,setOpen]=useState(true)
-// const handler=()=>{
-//   setOpen(false)
-// }
+const[open,setOpen]=useState(true)
+const handler=()=>{
+  setOpen(false)
+}
 const ref=useRef<HTMLDivElement>(null)
  const {scrollYProgress}=useScroll({
   target:ref,
@@ -58,14 +57,14 @@ const ref=useRef<HTMLDivElement>(null)
   
   return (
     <div className="[perspective::1000px] transform-3d  bg-neutral-100">
-      {/* <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <ButtonAnimate />
       </div>
       
       <div
       className="bg-gray-200 min-h-screen flex items-center justify-center ">
        <Card open={open} handler={handler}/>
-      </div> */}
+      </div>
       <motion.div
         ref={ref}
         animate={{
