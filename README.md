@@ -76,5 +76,25 @@
   intial={false} and animate={open ? 'open' :'close'} exit="close" no need to set this up in every div level 
 
 # Hooks
- - 
+   * useScroll
+   * useTransform
+   * useSpring
+   * useMotionTemplate
+   * useMotionChangeEvent
+ - const {scrollYProgres}=useScroll({target:ref,offset:["start end","end start" ]}) 
+ it is being measure  best when use with useTransform(scrollYProgress,[0,1],[0,10])
+
+
+# LayoutId
+  - if You want to change a same element structure/state from one place to another in smooth way make sure they have same layout id
+  - for single element just use layoutId once and all set
+  - "[mask-image:linear-gradient(to_top,transparent_20%,black_80%)]" a tailwind gradient better for paragraph
+
+# Animation Sequences
+
+   ```json
+    const [scope,animate]=useAnimate()
+  ```
+
+
 
