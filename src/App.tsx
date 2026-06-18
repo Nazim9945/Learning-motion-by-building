@@ -5,6 +5,7 @@ import Card from "./components/Card";
 import { motion, stagger, useAnimate, useInView, useMotionValueEvent, useScroll } from "motion/react";
 import GallaryCard from "./components/GallaryCard";
 import LayoutCards from "./components/LayoutCards";
+import SingleElementLayoutOne from "./components/SingleElementLayoutOne";
 const Datas = [
   {
     title: "Fast Performance",
@@ -148,7 +149,7 @@ const ref=useRef<HTMLDivElement>(null)
         <LayoutCards />
       </div>
       <div className="min-h-screen relative flex items-center justify-center">
-        
+        <SingleElementLayoutOne/>
       </div>
     </div>
   );
