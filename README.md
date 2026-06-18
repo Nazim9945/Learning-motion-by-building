@@ -87,7 +87,7 @@
 
 # LayoutId
   - if You want to change a same element structure/state from one place to another in smooth way make sure they have same layout id
-  - for single element just use layoutId once and all set
+  - for single element just use layoutId once and all set to the element who is moving or changing its position---very imp where to apply
   - "[mask-image:linear-gradient(to_top,transparent_20%,black_80%)]" a tailwind gradient better for paragraph
 
 # Animation Sequences
