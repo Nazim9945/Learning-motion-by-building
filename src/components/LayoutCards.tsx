@@ -41,24 +41,27 @@ const LayoutCards = () => {
         <div className="absolute inset-0  bg-black/80 backdrop-blur-sm"></div>
       )}
       {card && (
-        <motion.div  className="absolute  z-100  w-70 h-120 flex flex-col items-center justify-center bg-white rounded-md p-3 gap-3 border-gray-400 border"
-        layoutId={`cat-${card.title}`}>
+        <motion.div
+          className="absolute  z-100  w-70 h-120 flex flex-col items-center justify-center bg-white rounded-md p-3 gap-3 border-gray-400 border"
+          layoutId={`cat-${card.title}`}
+        >
           <div className="w-full h-[47%] mb-4">
-            <div className='w-8 h-8 rounded-full p-3 absolute right-0 top-2 ' onClick={()=>setCard(null)}>
-                <X/>
+            <div
+              className="w-8 h-8 rounded-full p-3 absolute right-0 top-2 "
+              onClick={() => setCard(null)}
+            >
+              <X />
             </div>
             <motion.img
-            layoutId={`img-${card.title}`}
+              layoutId={`img-${card.title}`}
               src={card.img}
               alt={card.title}
               className="w-full h-full object-cover  rounded-md"
             />
             <p className="font-semibold">{card.title}</p>
           </div>
-          <div className="flex-1 overflow-x-scroll border-gray-400 rounded-md p-2">
-            <p className="text-gray-400">
-              {card.des}
-            </p>
+          <div className="flex-1 overflow-x-scroll border-gray-400 rounded-md p-2 mask-[linear-gradient(to_top,transparent,black_80%)]">
+            <p className="text-gray-400">{card.des}</p>
           </div>
         </motion.div>
       )}

@@ -124,28 +124,32 @@ const ref=useRef<HTMLDivElement>(null)
         </div>
       </motion.div>
       <div className="min-h-screen flex items-center justify-center bg-gray-500 ">
-        <div ref={scope} className="w-200 wrap-break-word text-4xl font-semibold leading-15">
+        <div
+          ref={scope}
+          className="w-200 wrap-break-word text-4xl font-semibold leading-15"
+        >
           <p className="flex flex-wrap">
-             
-            {arr.map((word,idx)=>{
-                return (
-                  <motion.p
-                    key={idx}
-                    style={{ opacity: 0, filter: 'blur("10px")', y: 20 }}
-                  className="flex gap-x-4">
-                    <span>{word} </span>
-                    <span>{" "} </span>
-                  </motion.p>
-                );
+            {arr.map((word, idx) => {
+              return (
+                <motion.p
+                  key={idx}
+                  style={{ opacity: 0, filter: 'blur("10px")', y: 20 }}
+                  className="flex gap-x-4"
+                >
+                  <span>{word} </span>
+                  <span> </span>
+                </motion.p>
+              );
             })}
           </p>
         </div>
       </div>
       <div className="min-h-screen relative flex items-center justify-center">
-
-              <LayoutCards/>
+        <LayoutCards />
       </div>
-      
+      <div className="min-h-screen relative flex items-center justify-center">
+        
+      </div>
     </div>
   );
 }
