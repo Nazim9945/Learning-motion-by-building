@@ -6,6 +6,7 @@ import { motion, stagger, useAnimate, useInView, useMotionValueEvent, useScroll 
 import GallaryCard from "./components/GallaryCard";
 import LayoutCards from "./components/LayoutCards";
 import SingleElementLayoutOne from "./components/SingleElementLayoutOne";
+
 const Datas = [
   {
     title: "Fast Performance",
@@ -53,8 +54,8 @@ text.split(" ").map(t=>{
 function App(){
 
 const[scope,animate]=useAnimate()
- 
- 
+
+
  console.log(arr)
 // const scopeRef=useRef<HTMLDivElement>(null)
 const inView=useInView(scope)
@@ -75,14 +76,16 @@ const ref=useRef<HTMLDivElement>(null)
     setbackGround(background[Math.floor(latest * (Datas.length)) % 3])
   })
   const start=()=>{
-    animate('p',{
+    animate('span',{
       opacity:1,
      filter:'blur(0px)',
       y:0
       
     },{
       duration:0.1,
-      delay:stagger(0.1)
+      delay:stagger(0.3)
+      // staggerChildren:0.4
+
 
     })
   }
@@ -92,7 +95,7 @@ const ref=useRef<HTMLDivElement>(null)
    }
    else{
     animate(
-      "p",
+      "span",
       { opacity: 0, filter: 'blur("10px")', y: 10 },
       {
         duration: 0.2,
@@ -102,6 +105,59 @@ const ref=useRef<HTMLDivElement>(null)
     );
    }
   },[inView,scope,animate])
+
+  const handlerAnimate=async()=>{
+    (animate(
+      ".text",
+      {
+        opacity: 0,
+      },
+      { delay: 0.2 },
+    ),
+      await animate(
+        "button",
+        {
+          width: "5rem",
+          borderRadius: "1000px",
+        },
+        {
+          delay: 0.1,
+          duration: 0.3,
+        },
+      ),
+      await animate(
+        "button",
+        {
+          scale: [1, 1.2, 0.8, 1.1, 0.98, 1.02, 0.99, 1.03, 0.97, 1.01, 1],
+          background: "linear-gradient(to right,#777,#eee)",
+        },
+        {
+          duration: 0.7,
+        },
+      ),
+      await animate(
+        ".icon",
+        {
+          opacity: 1,
+        },
+        {
+          duration: 0.3,
+        },
+      ),
+      await animate(
+        ".icon path",
+        {
+          display:"flex",
+          pathLength: 1,
+          pathOffset:0
+          
+        },
+        {
+          duration: 0.6,
+          delay: 0.3,
+        },
+      ));
+  }
   return (
     <div className="[perspective::1000px] transform-3d  bg-neutral-100">
       <div className="min-h-screen flex items-center justify-center">
@@ -132,14 +188,14 @@ const ref=useRef<HTMLDivElement>(null)
           <p className="flex flex-wrap">
             {arr.map((word, idx) => {
               return (
-                <motion.p
-                  key={idx}
-                  style={{ opacity: 0, filter: 'blur("10px")', y: 20 }}
-                  className="flex gap-x-4"
-                >
-                  <span>{word} </span>
-                  <span> </span>
-                </motion.p>
+                <p key={idx} className="flex gap-x-4">
+                  <motion.span
+                    style={{ opacity: 0, filter: 'blur("10px")', y: 10 }}
+                    className="flex"
+                  >
+                    {word}{" "}
+                  </motion.span>
+                </p>
               );
             })}
           </p>
@@ -149,7 +205,41 @@ const ref=useRef<HTMLDivElement>(null)
         <LayoutCards />
       </div>
       <div className="min-h-screen relative flex items-center justify-center">
-        <SingleElementLayoutOne/>
+        <SingleElementLayoutOne />
+      </div>
+      <div
+        ref={scope}
+        id="textone"
+        className="min-h-screen relative flex items-center justify-center "
+      >
+        <button
+          onClick={handlerAnimate}
+          className="w-100 bg-linear-to-r from-purple-500 via-violet-600 to-indigo-500 rounded-lg h-20 text-white font-medium cursor-pointer relative flex items-center justify-center"
+        >
+          <span className="text">Buy Now ($199)</span>
+          <motion.svg
+            initial={{ pathLength: 0, pathOffset: 1 }}
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            className="h-8 w-8 icon top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2  absolute inset-0 lucide lucide-check-icon lucide-check"
+          >
+            <motion.path
+              initial={{
+                display:"none",
+                pathLength: 0,
+                pathOffset:1
+              }}
+              d="M20 6 9 17l-5-5"
+            />
+          </motion.svg>
+        </button>
       </div>
     </div>
   );
