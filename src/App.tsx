@@ -54,6 +54,7 @@ text.split(" ").map(t=>{
 function App(){
 
 const[scope,animate]=useAnimate()
+const [scope2,animate2]=useAnimate()
 
 
  console.log(arr)
@@ -107,14 +108,14 @@ const ref=useRef<HTMLDivElement>(null)
   },[inView,scope,animate])
 
   const handlerAnimate=async()=>{
-    (animate(
+    (animate2(
       ".text",
       {
         opacity: 0,
       },
       { delay: 0.2 },
     ),
-      await animate(
+      await animate2(
         "button",
         {
           width: "5rem",
@@ -125,7 +126,7 @@ const ref=useRef<HTMLDivElement>(null)
           duration: 0.3,
         },
       ),
-      await animate(
+      await animate2(
         "button",
         {
           scale: [1, 1.2, 0.8, 1.1, 0.98, 1.02, 0.99, 1.03, 0.97, 1.01, 1],
@@ -135,7 +136,7 @@ const ref=useRef<HTMLDivElement>(null)
           duration: 0.7,
         },
       ),
-      await animate(
+      await animate2(
         ".icon",
         {
           opacity: 1,
@@ -144,7 +145,7 @@ const ref=useRef<HTMLDivElement>(null)
           duration: 0.3,
         },
       ),
-      await animate(
+      await animate2(
         ".icon path",
         {
           display:"flex",
@@ -193,7 +194,8 @@ const ref=useRef<HTMLDivElement>(null)
                     style={{ opacity: 0, filter: 'blur("10px")', y: 10 }}
                     className="flex"
                   >
-                    {word}{" "}
+                  <span>{word}</span>
+                  
                   </motion.span>
                 </p>
               );
@@ -208,7 +210,7 @@ const ref=useRef<HTMLDivElement>(null)
         <SingleElementLayoutOne />
       </div>
       <div
-        ref={scope}
+        ref={scope2}
         id="textone"
         className="min-h-screen relative flex items-center justify-center "
       >
